@@ -4,11 +4,10 @@ def read_log_file(filename):
     return lines
 
 def find_failed_logins(lines):
-    failed_attempts = {}  # ip -> count of failures
+    failed_attempts = {}
     
     for line in lines:
         if "LOGIN FAILED" in line:
-            # extract the ip= part from the line
             parts = line.split("ip=")
             if len(parts) > 1:
                 ip = parts[1].strip()
@@ -16,11 +15,18 @@ def find_failed_logins(lines):
     
     return failed_attempts
 
+def write_report(failed_attempts, output_file="report.txt"):
+    with open(output_file, 'w') as f:
+        f.write("=== Log Analysis Report ===\n\n")
+        f.write("Failed login attempts by IP:\n")
+        for ip, count in failed_attempts.items():
+            line = f"{ip}: {count} failed attempts\n"
+            f.write(line)
+            if count >= 3:
+                warning = f"  ⚠️ WARNING: Possible brute-force attack from {ip}\n"
+                f.write(warning)
+    print(f"Report saved to {output_file}")
+
 logs = read_log_file('sample.log')
 failed = find_failed_logins(logs)
-
-print("Failed login attempts by IP:")
-for ip, count in failed.items():
-    print(f"{ip}: {count} failed attempts")
-    if count >= 3:
-        print(f"  ⚠️ WARNING: Possible brute-force attack from {ip}")
+write_report(failed)
