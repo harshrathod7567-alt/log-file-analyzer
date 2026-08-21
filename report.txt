@@ -1,0 +1,6 @@
+=== Log Analysis Report ===
+
+Failed login attempts by IP:
+192.168.1.10: 3 failed attempts
+  ⚠️ WARNING: Possible brute-force attack from 192.168.1.10
+10.0.0.5: 2 failed attempts
